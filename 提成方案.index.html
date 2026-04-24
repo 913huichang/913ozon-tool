@@ -1,0 +1,860 @@
+{\rtf1\ansi\ansicpg936\cocoartf2869
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="zh-CN">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">\
+    <title>\uc0\u36328 \u22659 \u29289 \u27969 \u25552 \u25104 \u31995 \u32479  | \u24179 \u22343 \u25552 \u25104 (\u25490 \u38500 \u20302 \u25552 \u25104 )</title>\
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>\
+    <style>\
+        * \{\
+            box-sizing: border-box;\
+            font-family: system-ui, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;\
+        \}\
+        body \{\
+            background: #f0f2f5;\
+            margin: 0;\
+            padding: 24px 20px;\
+            color: #1e293b;\
+        \}\
+        .container \{\
+            max-width: 1500px;\
+            margin: 0 auto;\
+            background: white;\
+            border-radius: 28px;\
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);\
+            padding: 24px 28px 36px 28px;\
+        \}\
+        h1 \{\
+            font-size: 1.9rem;\
+            font-weight: 600;\
+            margin: 0 0 8px 0;\
+            background: linear-gradient(135deg, #1e3c72, #2b4c7c);\
+            -webkit-background-clip: text;\
+            background-clip: text;\
+            color: transparent;\
+        \}\
+        .sub \{\
+            color: #475569;\
+            border-left: 4px solid #3b82f6;\
+            padding-left: 16px;\
+            margin: 12px 0 24px 0;\
+            font-size: 0.95rem;\
+            background: #f8fafc;\
+            border-radius: 14px;\
+            line-height: 1.4;\
+        \}\
+        .stats-grid \{\
+            display: flex;\
+            flex-wrap: wrap;\
+            gap: 20px;\
+            margin-bottom: 28px;\
+            justify-content: space-between;\
+        \}\
+        .stat-card \{\
+            flex: 1;\
+            min-width: 160px;\
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);\
+            border-radius: 24px;\
+            padding: 16px 20px;\
+            text-align: center;\
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);\
+            border: 1px solid #e2e8f0;\
+        \}\
+        .stat-card h3 \{\
+            margin: 0 0 8px 0;\
+            font-size: 0.85rem;\
+            font-weight: 500;\
+            color: #475569;\
+            letter-spacing: 1px;\
+        \}\
+        .stat-number \{\
+            font-size: 2rem;\
+            font-weight: 700;\
+            color: #0f3b5c;\
+            line-height: 1.2;\
+        \}\
+        .stat-unit \{\
+            font-size: 0.9rem;\
+            font-weight: normal;\
+            color: #64748b;\
+            margin-left: 4px;\
+        \}\
+        .avg-stats \{\
+            display: flex;\
+            flex-wrap: wrap;\
+            gap: 20px;\
+            margin-bottom: 28px;\
+            justify-content: space-between;\
+        \}\
+        .two-columns \{\
+            display: flex;\
+            flex-wrap: wrap;\
+            gap: 24px;\
+            margin-bottom: 28px;\
+        \}\
+        .employee-panel, .import-panel \{\
+            flex: 1;\
+            min-width: 280px;\
+            background: #f9f9fc;\
+            border-radius: 24px;\
+            padding: 18px 20px;\
+            border: 1px solid #e2e8f0;\
+        \}\
+        .form-row \{\
+            display: flex;\
+            flex-wrap: wrap;\
+            gap: 12px;\
+            margin-bottom: 18px;\
+            align-items: flex-end;\
+        \}\
+        .form-group \{\
+            flex: 1;\
+            min-width: 100px;\
+        \}\
+        .form-group label \{\
+            display: block;\
+            font-size: 0.75rem;\
+            font-weight: 600;\
+            color: #334155;\
+            margin-bottom: 4px;\
+        \}\
+        .form-group input, .form-group select \{\
+            width: 100%;\
+            padding: 8px 10px;\
+            border-radius: 14px;\
+            border: 1px solid #cbd5e1;\
+            background: white;\
+            font-size: 0.9rem;\
+        \}\
+        .btn \{\
+            border: none;\
+            background: white;\
+            padding: 8px 20px;\
+            border-radius: 40px;\
+            font-weight: 500;\
+            cursor: pointer;\
+            transition: 0.2s;\
+            display: inline-flex;\
+            align-items: center;\
+            gap: 8px;\
+            border: 1px solid #cbd5e1;\
+            font-size: 0.9rem;\
+        \}\
+        .btn-primary \{\
+            background: #1e4a76;\
+            border-color: #1e4a76;\
+            color: white;\
+        \}\
+        .btn-primary:hover \{\
+            background: #0f3b5e;\
+            transform: translateY(-1px);\
+        \}\
+        .btn-outline \{\
+            border-color: #3b82f6;\
+            color: #1e4a76;\
+        \}\
+        .btn-outline:hover \{\
+            background: #eef4ff;\
+        \}\
+        .btn-sm \{\
+            padding: 6px 14px;\
+            font-size: 0.8rem;\
+        \}\
+        .btn-danger \{\
+            border-color: #dc2626;\
+            color: #b91c1c;\
+        \}\
+        .toolbar \{\
+            display: flex;\
+            flex-wrap: wrap;\
+            gap: 12px;\
+            align-items: center;\
+            margin-bottom: 20px;\
+            justify-content: space-between;\
+        \}\
+        .file-label \{\
+            background: #f1f5f9;\
+            padding: 8px 18px;\
+            border-radius: 40px;\
+            cursor: pointer;\
+            border: 1px dashed #94a3b8;\
+            font-weight: 500;\
+            display: inline-flex;\
+            align-items: center;\
+            gap: 8px;\
+        \}\
+        input[type="file"] \{\
+            display: none;\
+        \}\
+        .table-wrapper \{\
+            overflow-x: auto;\
+            border-radius: 20px;\
+            border: 1px solid #e2e8f0;\
+            background: white;\
+            margin-top: 10px;\
+        \}\
+        table \{\
+            width: 100%;\
+            border-collapse: collapse;\
+            font-size: 0.85rem;\
+            min-width: 650px;\
+        \}\
+        th \{\
+            background: #f1f5f9;\
+            padding: 12px 10px;\
+            text-align: center;\
+            font-weight: 600;\
+            border-bottom: 1px solid #e2e8f0;\
+            color: #0c4a6e;\
+        \}\
+        td \{\
+            padding: 10px 8px;\
+            text-align: center;\
+            border-bottom: 1px solid #f0f2f5;\
+            vertical-align: middle;\
+        \}\
+        tr:hover td \{\
+            background-color: #fafcff;\
+        \}\
+        .total-row \{\
+            background: #fefce8;\
+            font-weight: 600;\
+            border-top: 2px solid #d1dbe8;\
+        \}\
+        .delete-btn \{\
+            background: none;\
+            border: none;\
+            color: #dc2626;\
+            cursor: pointer;\
+            font-size: 1.2rem;\
+            font-weight: bold;\
+            padding: 0 6px;\
+        \}\
+        .delete-btn:hover \{\
+            color: #b91c1c;\
+        \}\
+        .employee-delete \{\
+            background: none;\
+            border: none;\
+            color: #dc2626;\
+            cursor: pointer;\
+            font-size: 1rem;\
+        \}\
+        .footer-note \{\
+            margin-top: 28px;\
+            font-size: 0.8rem;\
+            color: #4b5563;\
+            text-align: center;\
+            border-top: 1px solid #e9edf2;\
+            padding-top: 18px;\
+        \}\
+        .badge \{\
+            background: #dbeafe;\
+            padding: 4px 12px;\
+            border-radius: 30px;\
+            font-size: 0.7rem;\
+            font-weight: 500;\
+            display: inline-block;\
+        \}\
+        .formula-card \{\
+            background: #ffffff;\
+            border-radius: 20px;\
+            padding: 12px 18px;\
+            margin-bottom: 18px;\
+            border: 1px solid #e2e8f0;\
+        \}\
+        .alert-warning \{\
+            background: #fff3e0;\
+            border-left: 4px solid #f97316;\
+            padding: 10px 14px;\
+            border-radius: 16px;\
+            margin-bottom: 16px;\
+            font-size: 0.8rem;\
+        \}\
+        .employee-table \{\
+            width: 100%;\
+            border-collapse: collapse;\
+            font-size: 0.8rem;\
+        \}\
+        .employee-table td, .employee-table th \{\
+            padding: 6px 8px;\
+            border-bottom: 1px solid #e2e8f0;\
+            text-align: left;\
+        \}\
+        @media (max-width: 780px) \{\
+            .container \{ padding: 16px; \}\
+            .form-row \{ flex-direction: column; \}\
+        \}\
+    </style>\
+</head>\
+<body>\
+<div class="container">\
+    <h1>\uc0\u55357 \u56550  \u36328 \u22659 \u29289 \u27969  \'b7 \u26234 \u33021 \u25552 \u25104 \u31995 \u32479 </h1>\
+    <div class="sub">\uc0\u10024  \u33258 \u21160 \u35782 \u21035 \u24182 \u28155 \u21152 \u26032 \u21592 \u24037  | \u25353 \u21457 \u36135 \u20154 \u32858 \u21512 \u35746 \u21333  | \u23454 \u26102 \u32479 \u35745 \u24179 \u22343 \u25552 \u25104 \u65288 \u25490 \u38500 \u25552 \u25104 \u20302 \u20110 20\u20803 \u30340 \u25968 \u25454 \u65289 </div>\
+\
+    <div class="formula-card">\
+        <p><strong>\uc0\u55357 \u56528  \u26368 \u26032 \u25552 \u25104 \u20844 \u24335 \u65288 2025\u24180 4\u26376 \u26356 \u26032 \u65289 </strong></p>\
+        <p>\uc0\u55357 \u56425  \u22899 \u23401 \u23376 \u65306 <strong>\u25552 \u25104  = \u21333 \u37327  \'d7 0.035 + \u25910 \u30410  \'d7 4%</strong> &nbsp;&nbsp;|&nbsp;&nbsp; \u55357 \u56424  \u30007 \u23401 \u23376 \u65306 <strong>\u25552 \u25104  = \u21333 \u37327  \'d7 0.06 + \u25910 \u30410  \'d7 4%</strong></p>\
+        <p class="badge" style="background:#e6f7e6;">\uc0\u55357 \u56481  \u25910 \u30410 \u22522 \u25968 \u65306 \u22899 4% / \u30007 4%\u65307 \u21333 \u37327 \u22522 \u25968 \u65306 \u22899 0.035\u20803 /\u21333 \u65292 \u30007 0.06\u20803 /\u21333 </p>\
+    </div>\
+\
+    <!-- \uc0\u20179 \u24211 \u32479 \u35745 \u21345 \u29255  -->\
+    <div class="stats-grid">\
+        <div class="stat-card">\
+            <h3>\uc0\u55357 \u56550  \u20179 \u24211 \u24635 \u21333 \u37327 </h3>\
+            <div class="stat-number"><span id="totalQty">0</span><span class="stat-unit">\uc0\u21333 </span></div>\
+        </div>\
+        <div class="stat-card">\
+            <h3>\uc0\u55357 \u56496  \u20179 \u24211 \u24635 \u25910 \u30410 </h3>\
+            <div class="stat-number"><span id="totalRevenue">0</span><span class="stat-unit">\uc0\u20803 </span></div>\
+        </div>\
+        <div class="stat-card">\
+            <h3>\uc0\u55356 \u57286  \u24635 \u25552 \u25104 \u37329 \u39069 </h3>\
+            <div class="stat-number"><span id="totalCommissionStat">0</span><span class="stat-unit">\uc0\u20803 </span></div>\
+        </div>\
+    </div>\
+\
+    <!-- \uc0\u24179 \u22343 \u25552 \u25104 \u32479 \u35745 \u21345 \u29255  (\u25490 \u38500 \u25552 \u25104 <20\u20803 ) -->\
+    <div class="avg-stats">\
+        <div class="stat-card">\
+            <h3>\uc0\u55357 \u56425  \u22899 \u23401 \u23376 \u24179 \u22343 \u25552 \u25104 </h3>\
+            <div class="stat-number"><span id="avgGirlCommission">0</span><span class="stat-unit">\uc0\u20803 </span></div>\
+            <div style="font-size:0.7rem; color:#64748b;">* \uc0\u21482 \u32479 \u35745 \u25552 \u25104 \u8805 20\u20803 </div>\
+        </div>\
+        <div class="stat-card">\
+            <h3>\uc0\u55357 \u56424  \u30007 \u23401 \u23376 \u24179 \u22343 \u25552 \u25104 </h3>\
+            <div class="stat-number"><span id="avgBoyCommission">0</span><span class="stat-unit">\uc0\u20803 </span></div>\
+            <div style="font-size:0.7rem; color:#64748b;">* \uc0\u21482 \u32479 \u35745 \u25552 \u25104 \u8805 20\u20803 </div>\
+        </div>\
+        <div class="stat-card">\
+            <h3>\uc0\u55357 \u56522  \u24635 \u24179 \u22343 \u25552 \u25104 </h3>\
+            <div class="stat-number"><span id="avgTotalExclude">0</span><span class="stat-unit">\uc0\u20803 </span></div>\
+            <div style="font-size:0.7rem; color:#64748b;">* \uc0\u25490 \u38500 \u20329 \u20329 \u12289 \u23458 \u26381 \u23567 \u34081 \u12289 \u23567 \u20309 \u12289 \u33324 \u33509 \u12289 \u20399 \u24635 \u65292 \u19988 \u25552 \u25104 \u8805 20\u20803 </div>\
+        </div>\
+    </div>\
+\
+    <!-- \uc0\u24038 \u21491 \u20004 \u26639  -->\
+    <div class="two-columns">\
+        <div class="employee-panel">\
+            <h3 style="margin:0 0 12px 0; font-size:1.2rem;">\uc0\u55357 \u56421  \u25171 \u21253 \u21592 \u31649 \u29702 </h3>\
+            <div class="form-row">\
+                <div class="form-group">\
+                    <label>\uc0\u22995 \u21517 </label>\
+                    <input type="text" id="empName" placeholder="\uc0\u20363 : \u26032 \u21592 \u24037 ">\
+                </div>\
+                <div class="form-group">\
+                    <label>\uc0\u24615 \u21035 </label>\
+                    <select id="empGender">\
+                        <option value="\uc0\u22899 ">\u22899 </option>\
+                        <option value="\uc0\u30007 ">\u30007 </option>\
+                    </select>\
+                </div>\
+                <div class="form-group" style="flex:0 0 auto;">\
+                    <button id="addEmployeeBtn" class="btn btn-primary btn-sm">\uc0\u10133  \u28155 \u21152 </button>\
+                </div>\
+            </div>\
+            <div class="table-wrapper" style="max-height: 300px; overflow-y: auto;">\
+                <table class="employee-table">\
+                    <thead><tr><th>\uc0\u22995 \u21517 </th><th>\u24615 \u21035 </th><th style="width:40px">\u25805 \u20316 </th></tr></thead>\
+                    <tbody id="employeeListBody"><tr><td colspan="3">\uc0\u21152 \u36733 \u20013 ...</td></tr></tbody>\
+                </table>\
+            </div>\
+            <div class="alert-warning" style="margin-top:12px;">\
+                \uc0\u55357 \u56481  \u25552 \u31034 \u65306 \u23548 \u20837 Excel\u26102 \u65292 \u31995 \u32479 \u20250 \u26681 \u25454 \u12300 \u21457 \u36135 \u20154 \u12301 \u33258 \u21160 \u21305 \u37197 \u25110 <strong>\u33258 \u21160 \u28155 \u21152 \u26032 \u21592 \u24037 </strong>\u65288 \u24615 \u21035 \u40664 \u35748 \'93\u22899 \'94\u65292 \u21487 \u38543 \u26102 \u20462 \u25913 \u65289 \u12290 <br>\
+                \uc0\u9989  \u39044 \u35774 \u21592 \u24037 \u21517 \u21333 \u65288 \u30007 \u23401 /\u22899 \u23401 \u65289 \u24050 \u20869 \u32622 \u65292 \u26032 \u21517 \u23383 \u20250 \u33258 \u21160 \u25193 \u23637 \u12290 \
+            </div>\
+        </div>\
+\
+        <div class="import-panel">\
+            <h3 style="margin:0 0 12px 0; font-size:1.2rem;">\uc0\u9881 \u65039  \u23548 \u20837 \u35746 \u21333  & \u25552 \u25104 \u35745 \u31639 </h3>\
+            <div class="toolbar" style="margin-bottom: 8px;">\
+                <label class="file-label btn-outline">\
+                    \uc0\u55357 \u56514  \u23548 \u20837  Excel (\u21457 \u36135 \u20154 +\u21512 \u35745 \u36153 \u29992 )\
+                    <input type="file" id="uploadExcel" accept=".xlsx, .xls, .csv">\
+                </label>\
+                <button id="exportBtn" class="btn btn-primary">\uc0\u11015 \u65039  \u23548 \u20986 \u32467 \u26524  Excel</button>\
+                <button id="downloadTemplateBtn" class="btn btn-outline">\uc0\u55357 \u56526  \u19979 \u36733 \u27169 \u26495 </button>\
+                <button id="clearDataBtn" class="btn btn-outline btn-danger">\uc0\u55357 \u56785 \u65039  \u28165 \u31354 \u25552 \u25104 \u25968 \u25454 </button>\
+            </div>\
+            <div class="badge" style="background:#eef2ff;">\uc0\u55357 \u56524  \u35782 \u21035 \u21015 \u65306 <strong>\u21457 \u36135 \u20154 /\u22995 \u21517 </strong> \u8594  \u21592 \u24037 \u22995 \u21517 \u65307 <strong>\u21512 \u35745 \u36153 \u29992 /\u25910 \u30410 </strong> \u8594  \u25910 \u30410 </div>\
+            <div class="badge" style="background:#eef2ff; margin-top:6px;">\uc0\u9989  \u33258 \u21160 \u25353 \u21592 \u24037 \u21512 \u24182 \u21333 \u37327 \u65288 \u35746 \u21333 \u25968 \u65289 \u19982 \u25910 \u30410 \u24635 \u39069 \u65292 \u26032 \u21592 \u24037 \u33258 \u21160 \u28155 \u21152 \u65288 \u40664 \u35748 \u24615 \u21035 \u22899 \u65289 \u12290 </div>\
+            <div class="form-row" style="margin-top: 16px;">\
+                <div class="form-group">\
+                    <label>\uc0\u25163 \u21160 \u22686 \u21152 \u25552 \u25104  (\u36873 \u25321 \u21592 \u24037 )</label>\
+                    <select id="manualEmployeeSelect"></select>\
+                </div>\
+                <div class="form-group">\
+                    <label>\uc0\u22686 \u21152 \u21333 \u37327 </label>\
+                    <input type="number" id="manualQty" value="0" step="1" min="0">\
+                </div>\
+                <div class="form-group">\
+                    <label>\uc0\u22686 \u21152 \u25910 \u30410 (\u20803 )</label>\
+                    <input type="number" id="manualRevenue" value="0" step="10" min="0">\
+                </div>\
+                <div class="form-group" style="flex:0 0 auto;">\
+                    <button id="addManualBtn" class="btn btn-primary btn-sm">\uc0\u10133  \u32047 \u21152 </button>\
+                </div>\
+            </div>\
+        </div>\
+    </div>\
+\
+    <!-- \uc0\u25552 \u25104 \u25968 \u25454 \u34920 \u26684  -->\
+    <div class="table-wrapper">\
+        <table id="salaryTable">\
+            <thead><tr><th>\uc0\u22995 \u21517 </th><th>\u24615 \u21035 </th><th>\u21333 \u37327 (\u21333 )</th><th>\u25910 \u30410 (\u20803 )</th><th>\u25552 \u25104 (\u20803 )</th><th>\u25805 \u20316 </th></tr></thead>\
+            <tbody id="tableBody"><tr><td colspan="6">\uc0\u21152 \u36733 \u20013 ...</td></tr></tbody>\
+            <tfoot id="tableFoot" style="display: none;"></tfoot>\
+        </table>\
+    </div>\
+    <div class="footer-note">\
+        \uc0\u55357 \u56496  \u25552 \u25104 \u35268 \u21017 \u65306 \u25552 \u25104  = \u21333 \u37327 \u22522 \u25968 \'d7\u21333 \u37327  + \u25910 \u30410 \u22522 \u25968 \'d7\u25910 \u30410 \u65288 \u22899 \u65306 \u21333 \u37327 0.035\u65292 \u25910 \u30410 4%\u65307 \u30007 \u65306 \u21333 \u37327 0.06\u65292 \u25910 \u30410 4%\u65289 \u12290 <br>\
+        \uc0\u55357 \u56522  \u24179 \u22343 \u25552 \u25104 \u35828 \u26126 \u65306 \u21482 \u32479 \u35745 \u25552 \u25104  \u8805  20\u20803 \u30340 \u21592 \u24037 \u12290 \u24635 \u24179 \u22343 \u25552 \u25104 \u39069 \u22806 \u25490 \u38500 \u65306 \u20329 \u20329 \u12289 \u23458 \u26381 \u23567 \u34081 \u12289 \u23567 \u20309 \u12289 \u33324 \u33509 \u12289 \u20399 \u24635 \u12290 <br>\
+        \uc0\u55357 \u56526  \u23548 \u20837 \u27169 \u26495 \u21253 \u21547 \'93\u21457 \u36135 \u20154 \'94\u21644 \'93\u21512 \u35745 \u36153 \u29992 \'94\u21015 \u65292 \u31995 \u32479 \u23558 \u33258 \u21160 \u32479 \u35745 \u27599 \u20010 \u21457 \u36135 \u20154 \u30340 \u35746 \u21333 \u25968 \u37327 \u19982 \u24635 \u25910 \u30410 \u65292 \u24182 \u33258 \u21160 \u28155 \u21152 \u26032 \u21592 \u24037 \u12290 \
+    </div>\
+</div>\
+\
+<script>\
+    // ---------- \uc0\u26368 \u26032 \u25552 \u25104 \u31995 \u25968  ----------\
+    const COMM_RATE = \{\
+        '\uc0\u22899 ': \{ qtyRate: 0.035, revenueRate: 0.04 \},   // \u22899 \u23401 \u23376 \u65306 \u21333 \u37327 0.035\u20803 /\u21333 \u65292 \u25910 \u30410 4%\
+        '\uc0\u30007 ': \{ qtyRate: 0.06, revenueRate: 0.04 \}      // \u30007 \u23401 \u23376 \u65306 \u21333 \u37327 0.06\u20803 /\u21333 \u65292 \u25910 \u30410 4%\
+    \};\
+\
+    function normalizeGender(genderStr) \{\
+        if (!genderStr) return null;\
+        const g = String(genderStr).trim();\
+        if (g === '\uc0\u22899 ' || g === '\u22899 \u23401 \u23376 ' || g === '\u22899 \u29983 ' || g === 'female' || g === 'Girl') return '\u22899 ';\
+        if (g === '\uc0\u30007 ' || g === '\u30007 \u23401 \u23376 ' || g === '\u30007 \u29983 ' || g === 'male' || g === 'Boy') return '\u30007 ';\
+        return null;\
+    \}\
+\
+    function calculateCommission(gender, qty, revenue) \{\
+        const norm = normalizeGender(gender);\
+        if (!norm) return 0;\
+        const rate = COMM_RATE[norm];\
+        const qtyNum = parseFloat(qty) || 0;\
+        const revNum = parseFloat(revenue) || 0;\
+        const commission = (qtyNum * rate.qtyRate) + (revNum * rate.revenueRate);\
+        return Math.round(commission * 100) / 100;\
+    \}\
+\
+    // ---------- \uc0\u39044 \u35774 \u21592 \u24037 \u25968 \u25454  ----------\
+    const PRESET_BOYS = ['\uc0\u38463 \u28799 ', '\u38463 \u26862 ', '\u38463 \u36828 ', '\u23567 \u25104 ', '\u23567 \u39134 ', '\u26361 \u24179 ', '\u38472 \u27494 ', '\u32918 \u23562 \u20255 '];\
+    const PRESET_GIRLS = ['\uc0\u22364 \u22364 ', '\u26106 \u20180 ', '\u23567 \u26472 ', '\u25805 \u20316 \u23567 \u38472 ', '\u25805 \u20316 \u20048 \u20048 ', '\u25805 \u20316 \u27427 \u27427 ', '\u23458 \u26381 \u23567 \u34081 ', '\u20329 \u20329 ', '\u33324 \u33509 '];\
+\
+    let employees = [];\
+    let nextEmpId = 1;\
+    let commissionMap = new Map(); // key: employeeId, value: \{ qty, revenue, commission \}\
+\
+    // \uc0\u21021 \u22987 \u21270 \u39044 \u35774 \u21592 \u24037 \
+    function initPresetEmployees() \{\
+        for (let name of PRESET_BOYS) \{\
+            if (!employees.some(e => e.name === name)) \{\
+                employees.push(\{ id: nextEmpId++, name: name, gender: '\uc0\u30007 ' \});\
+                commissionMap.set(employees[employees.length-1].id, \{ qty: 0, revenue: 0, commission: 0 \});\
+            \}\
+        \}\
+        for (let name of PRESET_GIRLS) \{\
+            if (!employees.some(e => e.name === name)) \{\
+                employees.push(\{ id: nextEmpId++, name: name, gender: '\uc0\u22899 ' \});\
+                commissionMap.set(employees[employees.length-1].id, \{ qty: 0, revenue: 0, commission: 0 \});\
+            \}\
+        \}\
+    \}\
+\
+    function recalcCommission(empId) \{\
+        const emp = employees.find(e => e.id === empId);\
+        if (!emp) return;\
+        const data = commissionMap.get(empId) || \{ qty: 0, revenue: 0 \};\
+        const commission = calculateCommission(emp.gender, data.qty, data.revenue);\
+        commissionMap.set(empId, \{ qty: data.qty, revenue: data.revenue, commission: commission \});\
+    \}\
+\
+    function recalcAllCommissions() \{\
+        for (let emp of employees) recalcCommission(emp.id);\
+        renderEmployeeList();\
+        renderCommissionTable();\
+        updateWarehouseStats();\
+        updateAverageCommissions();\
+    \}\
+\
+    function updateWarehouseStats() \{\
+        let totalQty = 0, totalRevenue = 0, totalCommission = 0;\
+        for (let emp of employees) \{\
+            const data = commissionMap.get(emp.id) || \{ qty: 0, revenue: 0, commission: 0 \};\
+            totalQty += data.qty;\
+            totalRevenue += data.revenue;\
+            totalCommission += data.commission;\
+        \}\
+        document.getElementById('totalQty').innerText = totalQty.toLocaleString();\
+        document.getElementById('totalRevenue').innerText = totalRevenue.toLocaleString(undefined, \{ minimumFractionDigits: 2, maximumFractionDigits: 2 \});\
+        document.getElementById('totalCommissionStat').innerText = totalCommission.toFixed(2);\
+    \}\
+\
+    // \uc0\u35745 \u31639 \u24179 \u22343 \u25552 \u25104 \u65288 \u25490 \u38500 \u25552 \u25104 \u20302 \u20110 20\u20803 \u30340 \u21592 \u24037 \u65289 \
+    function updateAverageCommissions() \{\
+        // \uc0\u22899 \u23401 \u23376 \u65306 \u21482 \u32479 \u35745 \u25552 \u25104  >= 20\
+        let girlCommissions = [];\
+        // \uc0\u30007 \u23401 \u23376 \u65306 \u21482 \u32479 \u35745 \u25552 \u25104  >= 20\
+        let boyCommissions = [];\
+        // \uc0\u24635 \u24179 \u22343 \u65306 \u25490 \u38500 \u25351 \u23450 \u21517 \u21333  + \u25552 \u25104  >= 20\
+        let totalExcludeCommissions = [];\
+        const excludeNames = ['\uc0\u20329 \u20329 ', '\u23458 \u26381 \u23567 \u34081 ', '\u23567 \u20309 ', '\u33324 \u33509 ', '\u20399 \u24635 '];\
+\
+        for (let emp of employees) \{\
+            const data = commissionMap.get(emp.id) || \{ qty: 0, revenue: 0, commission: 0 \};\
+            const commission = data.commission;\
+            if (commission >= 20) \{\
+                if (emp.gender === '\uc0\u22899 ') \{\
+                    girlCommissions.push(commission);\
+                \} else \{\
+                    boyCommissions.push(commission);\
+                \}\
+                // \uc0\u24635 \u24179 \u22343 \u25490 \u38500 \u25351 \u23450 \u20154 \u21592 \
+                if (!excludeNames.includes(emp.name)) \{\
+                    totalExcludeCommissions.push(commission);\
+                \}\
+            \}\
+        \}\
+\
+        const avgGirl = girlCommissions.length ? (girlCommissions.reduce((a,b)=>a+b,0) / girlCommissions.length) : 0;\
+        const avgBoy = boyCommissions.length ? (boyCommissions.reduce((a,b)=>a+b,0) / boyCommissions.length) : 0;\
+        const avgTotalExclude = totalExcludeCommissions.length ? (totalExcludeCommissions.reduce((a,b)=>a+b,0) / totalExcludeCommissions.length) : 0;\
+\
+        document.getElementById('avgGirlCommission').innerText = avgGirl.toFixed(2);\
+        document.getElementById('avgBoyCommission').innerText = avgBoy.toFixed(2);\
+        document.getElementById('avgTotalExclude').innerText = avgTotalExclude.toFixed(2);\
+    \}\
+\
+    function renderEmployeeList() \{\
+        const tbody = document.getElementById('employeeListBody');\
+        const select = document.getElementById('manualEmployeeSelect');\
+        if (!employees.length) \{\
+            tbody.innerHTML = '<tr><td colspan="3">\uc0\u26242 \u26080 \u21592 \u24037 \u65292 \u35831 \u28155 \u21152 </td></tr>';\
+            select.innerHTML = '<option disabled>\uc0\u35831 \u20808 \u28155 \u21152 \u21592 \u24037 </option>';\
+            return;\
+        \}\
+        let rows = '';\
+        employees.forEach(emp => \{\
+            rows += `\
+                <tr>\
+                    <td>$\{escapeHtml(emp.name)\}</td>\
+                    <td>\
+                        <select class="gender-select-emp" data-id="$\{emp.id\}" style="padding:2px 6px;">\
+                            <option value="\uc0\u22899 " $\{emp.gender === '\u22899 ' ? 'selected' : ''\}>\u22899 </option>\
+                            <option value="\uc0\u30007 " $\{emp.gender === '\u30007 ' ? 'selected' : ''\}>\u30007 </option>\
+                        </select>\
+                     </td>\
+                    <td><button class="employee-delete" data-id="$\{emp.id\}" title="\uc0\u21024 \u38500 \u21592 \u24037 ">\u10006 \u65039 </button></td>\
+                </tr>\
+            `;\
+        \});\
+        tbody.innerHTML = rows;\
+        document.querySelectorAll('.gender-select-emp').forEach(sel => \{\
+            sel.removeEventListener('change', handleEmpGenderChange);\
+            sel.addEventListener('change', handleEmpGenderChange);\
+        \});\
+        document.querySelectorAll('.employee-delete').forEach(btn => \{\
+            btn.removeEventListener('click', handleDeleteEmployee);\
+            btn.addEventListener('click', handleDeleteEmployee);\
+        \});\
+\
+        let options = '<option value="">-- \uc0\u36873 \u25321 \u21592 \u24037  --</option>';\
+        employees.forEach(emp => \{\
+            options += `<option value="$\{emp.id\}">$\{escapeHtml(emp.name)\} ($\{emp.gender\})</option>`;\
+        \});\
+        select.innerHTML = options;\
+    \}\
+\
+    function handleEmpGenderChange(e) \{\
+        const empId = parseInt(e.currentTarget.getAttribute('data-id'));\
+        const newGender = e.currentTarget.value;\
+        const emp = employees.find(e => e.id === empId);\
+        if (emp && emp.gender !== newGender) \{\
+            emp.gender = newGender;\
+            recalcCommission(empId);\
+            renderEmployeeList();\
+            renderCommissionTable();\
+            updateWarehouseStats();\
+            updateAverageCommissions();\
+        \}\
+    \}\
+\
+    function handleDeleteEmployee(e) \{\
+        const empId = parseInt(e.currentTarget.getAttribute('data-id'));\
+        if (confirm(`\uc0\u30830 \u23450 \u21024 \u38500 \u21592 \u24037 \u21527 \u65311 \u30456 \u20851 \u25552 \u25104 \u25968 \u25454 \u20063 \u20250 \u28165 \u38500 \u12290 `)) \{\
+            employees = employees.filter(e => e.id !== empId);\
+            commissionMap.delete(empId);\
+            renderEmployeeList();\
+            renderCommissionTable();\
+            updateWarehouseStats();\
+            updateAverageCommissions();\
+        \}\
+    \}\
+\
+    function addEmployee() \{\
+        const name = document.getElementById('empName').value.trim();\
+        const gender = document.getElementById('empGender').value;\
+        if (!name) \{ alert('\uc0\u35831 \u36755 \u20837 \u22995 \u21517 '); return; \}\
+        if (employees.some(e => e.name === name)) \{ alert('\uc0\u21592 \u24037 \u24050 \u23384 \u22312 '); return; \}\
+        const newEmp = \{ id: nextEmpId++, name: name, gender: gender \};\
+        employees.push(newEmp);\
+        commissionMap.set(newEmp.id, \{ qty: 0, revenue: 0, commission: 0 \});\
+        renderEmployeeList();\
+        renderCommissionTable();\
+        updateWarehouseStats();\
+        updateAverageCommissions();\
+        document.getElementById('empName').value = '';\
+    \}\
+\
+    function renderCommissionTable() \{\
+        const tbody = document.getElementById('tableBody');\
+        const tfoot = document.getElementById('tableFoot');\
+        if (employees.length === 0) \{\
+            tbody.innerHTML = '<tr><td colspan="6">\uc0\u26242 \u26080 \u21592 \u24037 \u25968 \u25454 </td></tr>';\
+            tfoot.style.display = 'none';\
+            return;\
+        \}\
+        let hasData = false;\
+        let rowsHtml = '';\
+        let totalCommission = 0;\
+        for (let emp of employees) \{\
+            const data = commissionMap.get(emp.id) || \{ qty: 0, revenue: 0, commission: 0 \};\
+            if (data.qty > 0 || data.revenue > 0) hasData = true;\
+            totalCommission += data.commission;\
+            rowsHtml += `\
+                <tr data-id="$\{emp.id\}">\
+                    <td>$\{escapeHtml(emp.name)\}</td>\
+                    <td>$\{emp.gender === '\uc0\u22899 ' ? '\u22899 ' : '\u30007 '\}</td>\
+                    <td>$\{data.qty.toLocaleString()\}</td>\
+                    <td>$\{data.revenue.toLocaleString(undefined, \{minimumFractionDigits:2, maximumFractionDigits:2\})\}</td>\
+                    <td style="font-weight:600; color:#0f3b5c;">$\{data.commission.toFixed(2)\}</td>\
+                    <td><button class="clear-employee-data" data-id="$\{emp.id\}" title="\uc0\u28165 \u31354 \u35813 \u21592 \u24037 \u25552 \u25104 \u25968 \u25454 ">\u55357 \u56785 \u65039 </button></td>\
+                </tr>\
+            `;\
+        \}\
+        if (!hasData) \{\
+            tbody.innerHTML = '<tr><td colspan="6">\uc0\u26242 \u26080 \u25552 \u25104 \u25968 \u25454 \u65292 \u35831 \u23548 \u20837 \u35746 \u21333 \u25110 \u25163 \u21160 \u32047 \u21152 </td></tr>';\
+            tfoot.style.display = 'none';\
+            return;\
+        \}\
+        tbody.innerHTML = rowsHtml;\
+        tfoot.style.display = 'table-footer-group';\
+        tfoot.innerHTML = `\
+            <tr class="total-row">\
+                <td colspan="4" style="text-align:right; font-weight:700;">\uc0\u55357 \u56522  \u21512 \u35745 \u25552 \u25104 : </td>\
+                <td style="font-weight:700; background:#fef3c7;">$\{totalCommission.toFixed(2)\} \uc0\u20803 </td>\
+                <td></td>\
+            </tr>\
+        `;\
+        document.querySelectorAll('.clear-employee-data').forEach(btn => \{\
+            btn.removeEventListener('click', handleClearEmployeeData);\
+            btn.addEventListener('click', handleClearEmployeeData);\
+        \});\
+    \}\
+\
+    function handleClearEmployeeData(e) \{\
+        const empId = parseInt(e.currentTarget.getAttribute('data-id'));\
+        if (confirm('\uc0\u28165 \u31354 \u35813 \u21592 \u24037 \u30340 \u21333 \u37327 \u21644 \u25910 \u30410 \u21527 \u65311 ')) \{\
+            commissionMap.set(empId, \{ qty: 0, revenue: 0, commission: 0 \});\
+            renderCommissionTable();\
+            updateWarehouseStats();\
+            updateAverageCommissions();\
+        \}\
+    \}\
+\
+    function addToEmployee(empId, qtyAdd, revenueAdd) \{\
+        const emp = employees.find(e => e.id === empId);\
+        if (!emp) return;\
+        let data = commissionMap.get(empId) || \{ qty: 0, revenue: 0 \};\
+        data.qty += qtyAdd;\
+        data.revenue += revenueAdd;\
+        const commission = calculateCommission(emp.gender, data.qty, data.revenue);\
+        commissionMap.set(empId, \{ qty: data.qty, revenue: data.revenue, commission: commission \});\
+        renderCommissionTable();\
+        updateWarehouseStats();\
+        updateAverageCommissions();\
+    \}\
+\
+    // ---------- Excel \uc0\u23548 \u20837  ----------\
+    function aggregateByShipperAndAdd(rows, shipperCol, revenueCol) \{\
+        const tempMap = new Map();\
+        for (let row of rows) \{\
+            let shipper = row[shipperCol] ? String(row[shipperCol]).trim() : null;\
+            if (!shipper) continue;\
+            let revenue = parseFloat(row[revenueCol]);\
+            if (isNaN(revenue)) revenue = 0;\
+            if (tempMap.has(shipper)) \{\
+                const existing = tempMap.get(shipper);\
+                existing.qty += 1;\
+                existing.revenue += revenue;\
+            \} else \{\
+                tempMap.set(shipper, \{ qty: 1, revenue: revenue \});\
+            \}\
+        \}\
+        const results = [];\
+        const newNames = [];\
+        for (let [shipper, agg] of tempMap.entries()) \{\
+            let emp = employees.find(e => e.name === shipper);\
+            if (!emp) \{\
+                const newEmp = \{ id: nextEmpId++, name: shipper, gender: '\uc0\u22899 ' \};\
+                employees.push(newEmp);\
+                commissionMap.set(newEmp.id, \{ qty: 0, revenue: 0, commission: 0 \});\
+                emp = newEmp;\
+                newNames.push(shipper);\
+            \}\
+            results.push(\{ empId: emp.id, qty: agg.qty, revenue: agg.revenue \});\
+        \}\
+        return \{ results, newNames \};\
+    \}\
+\
+    function importExcel(file) \{\
+        const reader = new FileReader();\
+        reader.onload = function(e) \{\
+            try \{\
+                const data = new Uint8Array(e.target.result);\
+                const workbook = XLSX.read(data, \{ type: 'array' \});\
+                const sheet = workbook.Sheets[workbook.SheetNames[0]];\
+                let rows = XLSX.utils.sheet_to_json(sheet, \{ defval: "", raw: false \});\
+                if (!rows || rows.length === 0) throw new Error('\uc0\u34920 \u26684 \u20026 \u31354 ');\
+\
+                const keys = Object.keys(rows[0]);\
+                let shipperCol = null, revenueCol = null;\
+                const shipperKw = ['\uc0\u21457 \u36135 \u20154 ', '\u22995 \u21517 ', '\u21517 \u23383 ', '\u36148 \u21333 \u21592 ', 'name'];\
+                const revenueKw = ['\uc0\u21512 \u35745 \u36153 \u29992 ', '\u25910 \u30410 ', '\u25910 \u20837 ', '\u37329 \u39069 ', 'revenue', 'income', '\u24635 \u36153 \u29992 '];\
+                for (let key of keys) \{\
+                    const low = String(key).toLowerCase();\
+                    if (!shipperCol && shipperKw.some(kw => low.includes(kw) || low === kw)) shipperCol = key;\
+                    if (!revenueCol && revenueKw.some(kw => low.includes(kw) || low === kw)) revenueCol = key;\
+                \}\
+                if (!shipperCol) shipperCol = keys[0];\
+                if (!revenueCol) revenueCol = keys[1];\
+                if (!shipperCol || !revenueCol) throw new Error('\uc0\u26080 \u27861 \u35782 \u21035 \'93\u21457 \u36135 \u20154 \'94\u25110 \'93\u21512 \u35745 \u36153 \u29992 \'94\u21015 ');\
+\
+                const \{ results, newNames \} = aggregateByShipperAndAdd(rows, shipperCol, revenueCol);\
+                for (let res of results) \{\
+                    let current = commissionMap.get(res.empId) || \{ qty: 0, revenue: 0 \};\
+                    current.qty += res.qty;\
+                    current.revenue += res.revenue;\
+                    const emp = employees.find(e => e.id === res.empId);\
+                    const commission = calculateCommission(emp.gender, current.qty, current.revenue);\
+                    commissionMap.set(res.empId, \{ qty: current.qty, revenue: current.revenue, commission: commission \});\
+                \}\
+                renderEmployeeList();\
+                renderCommissionTable();\
+                updateWarehouseStats();\
+                updateAverageCommissions();\
+\
+                let msg = `\uc0\u9989  \u25104 \u21151 \u23548 \u20837 \u24182 \u21512 \u24182  $\{results.length\} \u20301 \u21592 \u24037 \u30340 \u35746 \u21333 \u25968 \u25454 \u12290 `;\
+                if (newNames.length > 0) \{\
+                    msg += `\\n\uc0\u10024  \u33258 \u21160 \u28155 \u21152 \u20102 \u26032 \u21592 \u24037  (\u40664 \u35748 \u24615 \u21035 \u22899 )\u65306 $\{newNames.join(', ')\}\\n\u21487 \u38543 \u26102 \u22312 \u24038 \u20391 \u20462 \u25913 \u24615 \u21035 \u12290 `;\
+                \}\
+                alert(msg);\
+            \} catch (err) \{\
+                alert(`\uc0\u10060  \u23548 \u20837 \u22833 \u36133 : $\{err.message\}\\n\u35831 \u30830 \u20445 \u34920 \u26684 \u21253 \u21547 \'93\u21457 \u36135 \u20154 \'94\u21644 \'93\u21512 \u35745 \u36153 \u29992 \'94\u21015 \u12290 `);\
+                console.error(err);\
+            \}\
+        \};\
+        reader.onerror = () => alert('\uc0\u25991 \u20214 \u35835 \u21462 \u22833 \u36133 ');\
+        reader.readAsArrayBuffer(file);\
+    \}\
+\
+    function exportToExcel() \{\
+        if (employees.length === 0) \{ alert('\uc0\u26080 \u25968 \u25454 \u21487 \u23548 \u20986 '); return; \}\
+        const exportRows = [];\
+        for (let emp of employees) \{\
+            const data = commissionMap.get(emp.id) || \{ qty: 0, revenue: 0, commission: 0 \};\
+            exportRows.push(\{\
+                '\uc0\u22995 \u21517 ': emp.name,\
+                '\uc0\u24615 \u21035 ': emp.gender,\
+                '\uc0\u21333 \u37327 (\u21333 )': data.qty,\
+                '\uc0\u25910 \u30410 (\u20803 )': data.revenue,\
+                '\uc0\u25552 \u25104 (\u20803 )': data.commission\
+            \});\
+        \}\
+        const totalCommission = exportRows.reduce((s, r) => s + r['\uc0\u25552 \u25104 (\u20803 )'], 0);\
+        exportRows.push(\{ '\uc0\u22995 \u21517 ': '\u12304 \u21512 \u35745 \u12305 ', '\u24615 \u21035 ': '', '\u21333 \u37327 (\u21333 )': '', '\u25910 \u30410 (\u20803 )': '', '\u25552 \u25104 (\u20803 )': totalCommission.toFixed(2) \});\
+        const ws = XLSX.utils.json_to_sheet(exportRows);\
+        const wb = XLSX.utils.book_new();\
+        XLSX.utils.book_append_sheet(wb, ws, '\uc0\u21592 \u24037 \u25552 \u25104 \u25253 \u34920 ');\
+        ws['!cols'] = [\{wch:12\},\{wch:8\},\{wch:12\},\{wch:14\},\{wch:12\}];\
+        XLSX.writeFile(wb, `\uc0\u25552 \u25104 \u25968 \u25454 _$\{new Date().toISOString().slice(0,19).replace(/:/g, '-')\}.xlsx`);\
+    \}\
+\
+    function downloadTemplate() \{\
+        const data = [\
+            \{ '\uc0\u21457 \u36135 \u20154 ': '\u38463 \u36828 ', '\u21512 \u35745 \u36153 \u29992 ': 1450 \},\
+            \{ '\uc0\u21457 \u36135 \u20154 ': '\u32918 \u23562 \u20255 ', '\u21512 \u35745 \u36153 \u29992 ': 2600 \},\
+            \{ '\uc0\u21457 \u36135 \u20154 ': '\u26032 \u21592 \u24037 \u31034 \u20363 ', '\u21512 \u35745 \u36153 \u29992 ': 500 \}\
+        ];\
+        const ws = XLSX.utils.json_to_sheet(data);\
+        const wb = XLSX.utils.book_new();\
+        XLSX.utils.book_append_sheet(wb, ws, '\uc0\u35746 \u21333 \u23548 \u20837 \u27169 \u26495 ');\
+        XLSX.writeFile(wb, '\uc0\u25552 \u25104 \u23548 \u20837 \u27169 \u26495 .xlsx');\
+    \}\
+\
+    function clearAllCommissionData() \{\
+        if (confirm('\uc0\u28165 \u31354 \u25152 \u26377 \u21592 \u24037 \u30340 \u25552 \u25104 \u25968 \u25454 \u65288 \u21333 \u37327 \u12289 \u25910 \u30410 \u65289 \u21527 \u65311 \u21592 \u24037 \u20449 \u24687 \u20445 \u30041 \u12290 ')) \{\
+            for (let emp of employees) \{\
+                commissionMap.set(emp.id, \{ qty: 0, revenue: 0, commission: 0 \});\
+            \}\
+            renderCommissionTable();\
+            updateWarehouseStats();\
+            updateAverageCommissions();\
+        \}\
+    \}\
+\
+    function manualAdd() \{\
+        const empId = parseInt(document.getElementById('manualEmployeeSelect').value);\
+        if (isNaN(empId) || !employees.find(e => e.id === empId)) \{ alert('\uc0\u35831 \u36873 \u25321 \u21592 \u24037 '); return; \}\
+        let qty = parseFloat(document.getElementById('manualQty').value);\
+        let revenue = parseFloat(document.getElementById('manualRevenue').value);\
+        if (isNaN(qty)) qty = 0;\
+        if (isNaN(revenue)) revenue = 0;\
+        if (qty === 0 && revenue === 0) \{ alert('\uc0\u35831 \u36755 \u20837 \u21333 \u37327 \u25110 \u25910 \u30410 '); return; \}\
+        addToEmployee(empId, qty, revenue);\
+        document.getElementById('manualQty').value = '0';\
+        document.getElementById('manualRevenue').value = '0';\
+    \}\
+\
+    function escapeHtml(str) \{\
+        if (!str) return '';\
+        return String(str).replace(/[&<>]/g, function(m) \{\
+            if (m === '&') return '&amp;';\
+            if (m === '<') return '&lt;';\
+            if (m === '>') return '&gt;';\
+            return m;\
+        \});\
+    \}\
+\
+    function init() \{\
+        initPresetEmployees();\
+        renderEmployeeList();\
+        renderCommissionTable();\
+        updateWarehouseStats();\
+        updateAverageCommissions();\
+    \}\
+\
+    // \uc0\u20107 \u20214 \u32465 \u23450 \
+    document.getElementById('addEmployeeBtn').addEventListener('click', addEmployee);\
+    document.getElementById('uploadExcel').addEventListener('change', function(e) \{\
+        const file = e.target.files[0];\
+        if (file) importExcel(file);\
+        this.value = '';\
+    \});\
+    document.getElementById('exportBtn').addEventListener('click', exportToExcel);\
+    document.getElementById('downloadTemplateBtn').addEventListener('click', downloadTemplate);\
+    document.getElementById('clearDataBtn').addEventListener('click', clearAllCommissionData);\
+    document.getElementById('addManualBtn').addEventListener('click', manualAdd);\
+\
+    window.addEventListener('DOMContentLoaded', init);\
+</script>\
+</body>\
+</html>}
